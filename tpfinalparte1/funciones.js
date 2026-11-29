@@ -1,6 +1,6 @@
 var imagen = [];
 var texto = [];
-var soindo = []
+
 
 var dialogo = 0
 var cantidad = 0
@@ -30,12 +30,15 @@ var pantalla = 0;
 var posy1 = 0;
 var posx1 = 800
 
+
 //pantalla 2
 
 var tamx1 = 0
 var tamy1 = 0
 
+
 //pantalla 3
+
 var transparencia1 = 0
 //laucha
 var distancia1 = dist(mouseX, mouseY, 275, 335)
@@ -48,9 +51,16 @@ var distancia4 = dist(mouseX, mouseY, 568, 130)
 //sapo
 var distancia5 = dist(mouseX, mouseY, 438, 295)
 
+
+
 //pantalla 9
 var tamx2 = 0;
 var tamy2 = 0;
+
+
+
+
+
 
 
 
@@ -115,6 +125,8 @@ function MichaInterroga(imagen1, imagen2, posx, posy) {
 
 
 function michaAcusaMal(posx1, posy1, posx2, posy2, posx3, posy3, posx4, posy4) {
+
+
 
     // Cada personaje tiene su propio texto
     textoActual = texto[dialogo];
@@ -192,7 +204,13 @@ function michaAcusaMal(posx1, posy1, posx2, posy2, posx3, posy3, posx4, posy4) {
 }
 
 
+
+
 function dibujartodoslosanimales() {
+    //fondo
+    imageMode(CORNER)
+    image(imagen[2], 0, 0)
+
     imageMode(CENTER);
     //babosa
     image(imagen[5], 570, 135)

@@ -1,4 +1,64 @@
+var animCreditos = [];
+
+//pantalla 18
+
+
+// Animación 
+
+var frameCreditos = 0;
+var velocidadAnimCreditos = 150;
+
+
+// Posición y tamaño de la animación dentro de la primera caja
+var animX = 480;
+var animY = 25;
+
+
+// IMAGENES QUE SUBEN
+
+// Imagen 1
+var creditoX1 = 285;
+var creditoY1 = 273; // Posición final
+var creditoYInicial1 = 520;
+
+
+// Imagen 2
+var creditoX2 = 347;
+var creditoY2 = 273; // Posición final
+var creditoYInicial2 = 520;
+
+
+// Control de la subida
+var subidaIniciada = false;
+var tiempoInicioSubida = 0;
+var duracionSubida = 2000;
+
+
+// Variables de las cajas de diálogo
+
+// Primera caja
+var caja18X = 10;
+var caja18Y = 7;
+var caja18Ancho = 461;
+var caja18Alto = 108;
+
+// Segunda caja
+var caja18X2 = 10;
+var caja18Y2 = 140;
+var caja18Ancho2 = 461;
+var caja18Alto2 = 108;
+
+
+// Botón
+var boton18X = 10;
+var boton18Y = 273;
+var boton18Ancho = 239;
+var boton18Alto = 56;
+
+
 function preload() {
+
+    console.log("se ejecutó preload")
     imagen[0] = loadImage("data/fondo1.png");
     imagen[1] = loadImage("data/micha.png");
     imagen[2] = loadImage("data/fondo2.png");
@@ -21,6 +81,15 @@ function preload() {
     imagen[19] = loadImage("data/michaLlora.png");
     imagen[20] = loadImage("data/michaFesteja.png");
     imagen[21] = loadImage("data/pensionados.png");
+    imagen[22] = loadImage("data/fondo3.png");
+    imagen[23] = loadImage("data/michalinda1.png");
+    imagen[24] = loadImage("data/michalinda2.png");
+
+    //-------------------------------------------//
+
+    for (var i = 0; i <= 3; i++) {
+        animCreditos[i] = loadImage("data/mano" + i + ".png")
+    }
 
     //-------------------------------------------//
 
@@ -37,14 +106,22 @@ function preload() {
     texto[9] = "TE AGARRÉ FUISTE VOS CHABÓN"; //repite//
     texto[10] = "No flaco la posta que no fui yo";
     texto[11] = "Es verdad, anduvo con migo toda la mañana";
-    texto[12] = "Bueno si, me atrapaste, perdón chabon";
-    texto[13] = "Te iba a decir pero queria ver que pasaba";
+    texto[12] = "Bueno si me atrapaste perdón chabon";
+    texto[13] = "yo ya sabía pero soy escuerzo, no sapo";
     texto[14] = "Despues de no haber encontrado a un responsable, la micha calló en un castigo sebero, sin premios, y la mitad de su racion de comida, porque quedó marcada como angurrienta";
     texto[15] = "Despues de encontrar al resposable, lo entregó, y convencion a los humanos de que guarden mejor su alimento, y le dieron premios por resolverlo solita ";
     texto[16] = "-A.U.N PRESENTA- \n *La Busqueda de la Micha*";
     texto[17] = "|Precione para empezar|";
+    texto[18] = "Creditos: Joaquin Lopez Bravo / Perdon por el fuera de fecha profe :(, no me organicé bien y mi compañera me dejó en banda";
+    texto[19] = "Todos los sucesos son basados en hechos reales, y locaciones locales (mi casa). Agradecimientos especiales a la Micha";
 
-    sonido[0] = loadSound("sonidos/acusacionmomento.wav");
+    console.log("TEXTO 0 AL FINAL DEL PRELOAD:", texto[0]);
+
+
+    //-------------------------------------------//
+
+
+
 
 }
 
@@ -60,7 +137,7 @@ function draw() {
 
 
     ellipse(mouseX, mouseY, 100, 100);
-    console.log("x=", round(mouseX), "y=", round(mouseY), "pantalla=", pantalla, visita1, visita2, visita3, visita4, visita5);
+    console.log("x=", round(mouseX), "y=", round(mouseY), "pantalla=", pantalla);
 
 
     switch (pantalla) {
@@ -73,6 +150,7 @@ function draw() {
             textAlign(CENTER);
             textSize(40);
             noStroke();
+
             text(texto[16], width / 2, 140);
             textSize(25);
             text(texto[17], width / 2, 250);
@@ -81,8 +159,8 @@ function draw() {
             rectMode(CENTER);
             fill(0, 100);
             stroke(255);
-            rect(width / 2, 290, 300, 60, 20);
-            triangle(375, 270, 375, 310, 418, 290)
+            rect(width / 2, 320, 300, 60, 20);
+            triangle(375, 300, 375, 340, 418, 320)
 
             break;
 
@@ -270,38 +348,285 @@ function draw() {
         case 10:
             textoActual = texto[dialogo];
 
-            imageMode(CORNER)
-            image(imagen[2], 0, 0)
+            dibujartodoslosanimales()
 
-            imageMode(CENTER);
-            //babosa
-            image(imagen[5], 570, 135)
-            //sapo
-            image(imagen[6], 440, 300)
-            //laucha
-            image(imagen[7], 280, 345)
-            //murcielago
-            image(imagen[3], 213, 129)
-            //paloma
-            image(imagen[4], 370, 120)
+
 
             break;
 
         case 11:
+            dibujartodoslosanimales()
+            michaAcusaMal(380, 366, 487, 210, 272, 88, 278, 308)
+
 
 
             break;
 
         case 12:
-            text("ganaste", 200, 200)
-    
-    break;
+            dibujartodoslosanimales()
+            michaAcusaMal(514, 130, 284, 9, 468, 295, 407, 114)
 
-    case 13:
+            break;
 
-    text("perdiste",200,200)
+        case 13:
 
-        }
+            //pantalla de derrota
+            imageMode(CORNER);
+            image(imagen[2], 0, 0);
+
+            imageMode(CENTER);
+            image(imagen[19], 400, 325);
+
+
+            textoActual = texto[dialogo];
+
+            if (cantidad < textoActual.length &&
+                millis() - ultimoCaracter > velocidad) {
+
+                cantidad++;
+                ultimoCaracter = millis();
+            }
+
+            // Caja
+            rectMode(CORNER);
+            fill(0, 180);
+            stroke(255);
+            rect(15, 15, 770, 65, 20);
+
+            // Texto
+            fill(255);
+            noStroke();
+            textSize(18);
+            textAlign(LEFT, TOP);
+
+            text(
+                textoActual.substring(0, cantidad),
+                30, 30, 740, 90
+            );
+
+            // Botón: aparece cuando termina el diálogo
+            if (cantidad >= textoActual.length) {
+
+                rectMode(CENTER);
+                fill(0, 180);
+                stroke(255);
+                rect(400, 400, 220, 55, 15);
+
+                fill(255);
+                noStroke();
+                textAlign(CENTER, CENTER);
+                textSize(22);
+                text("Volver a intentar", 400, 400);
+            }
+
+            break;
+
+        case 14:
+            dibujartodoslosanimales()
+            michaAcusaMal(265, 370, 300, 250, 596, 140, 155, 330)
+
+            break;
+
+        case 15:
+            dibujartodoslosanimales()
+            michaAcusaMal(180, 252, 28, 60, 473, 321, 70, 222)
+
+            break;
+
+        case 16:
+            dibujartodoslosanimales()
+            michaAcusaMal(543, 200, 608, 35, 151, 332, 445, 144)
+            break;
+
+        case 17:
+            //pantalla de victoria
+            imageMode(CORNER);
+            image(imagen[0], 0, 0);
+
+            image(imagen[21], 0, 0)
+            image(imagen[20], 552, 227);
+
+
+            textoActual = texto[dialogo];
+
+            if (cantidad < textoActual.length &&
+                millis() - ultimoCaracter > velocidad) {
+
+                cantidad++;
+                ultimoCaracter = millis();
+            }
+
+            // Caja
+            rectMode(CORNER);
+            fill(0, 180);
+            stroke(255);
+            rect(8, 340, 516, 100, 20);
+
+            // Texto
+            fill(255);
+            noStroke();
+            textSize(18);
+            textAlign(LEFT, TOP);
+
+            text(
+                textoActual.substring(0, cantidad),
+                26, 358, 481, 67
+            );
+
+            break;
+
+        case 18:
+            image(imagen[22], 0, 0)
+
+            textoActual = texto[dialogo];
+            textoActual1 = texto[dialogo1];
+
+
+
+            if (cantidad < textoActual.length &&
+                millis() - ultimoCaracter > velocidad) {
+
+                cantidad++;
+                ultimoCaracter = millis();
+            }
+
+            // Primera caja de dialogo
+            rectMode(CORNER);
+            fill(0, 180);
+            stroke(255);
+
+            rect(caja18X, caja18Y, caja18Ancho, caja18Alto, 20);
+
+            // Texto del primer dialogo
+            fill(255);
+            noStroke();
+            textSize(20);
+            textAlign(LEFT, TOP);
+
+            text(
+                textoActual.substring(0, cantidad),
+                caja18X + 15,
+                caja18Y + 15,
+                caja18Ancho - 30,
+                caja18Alto - 30
+            );
+
+            //animacion
+
+            // Calculamos qué frame corresponde
+            frameCreditos = floor(millis() / velocidadAnimCreditos) % 4;
+
+
+            //animación dentro de la primera caja
+            imageMode(CORNER);
+
+            image(animCreditos[frameCreditos], animX, animY);
+
+
+            // SEGUNDO DIALOGO
+
+
+
+            if (cantidad >= textoActual.length) {
+
+
+                if (subidaIniciada == false) {
+
+                    subidaIniciada = true;
+                    tiempoInicioSubida = millis();
+
+                }
+
+
+                // Efecto de escritura del segundo dialogo
+                if (cantidad1 < textoActual1.length &&
+                    millis() - ultimoCaracter1 > velocidad) {
+
+                    cantidad1++;
+                    ultimoCaracter1 = millis();
+                }
+
+
+                // Segunda caja de dialogo
+                rectMode(CORNER);
+                fill(0, 180);
+                stroke(255);
+
+                rect(caja18X2, caja18Y2, caja18Ancho2, caja18Alto2, 20);
+
+
+                // Texto del segundo dialogo
+                fill(255);
+                noStroke();
+                textAlign(LEFT, TOP);
+
+                text(textoActual1.substring(0, cantidad1), caja18X2 + 15, caja18Y2 + 15, caja18Ancho2 - 30, caja18Alto2 - 30);
+
+
+                // --------------asenso de las imagenes
+
+                var progreso = (millis() - tiempoInicioSubida) / duracionSubida;
+
+                progreso = constrain(progreso, 0, 1);
+
+                var suavizado = 1 - pow(1 - progreso, 3);
+
+
+                var actualY1 = lerp(
+                    creditoYInicial1,
+                    creditoY1,
+                    suavizado
+                );
+
+                var actualY2 = lerp(
+                    creditoYInicial2,
+                    creditoY2,
+                    suavizado
+                );
+
+
+                imageMode(CORNER);
+
+                image(imagen[23], creditoX1, actualY1);
+
+                image(imagen[24], creditoX2, actualY2);
+
+
+                // BOTON VOLVER AL INICIO
+
+                if (cantidad1 >= textoActual1.length) {
+
+                    rectMode(CORNER);
+                    fill(0, 180);
+                    stroke(255);
+
+                    rect(
+                        boton18X,
+                        boton18Y,
+                        boton18Ancho,
+                        boton18Alto,
+                        15
+                    );
+
+                    fill(255);
+                    noStroke();
+                    textAlign(CORNER, TOP);
+                    textSize(22);
+
+                    text(
+                        "Volver al inicio",
+                        boton18X + 30,
+                        boton18Y + 15
+                    );
+                }
+            }
+
+            break;
+
+
+
+
+    }
 
 
     if (pantalla == 3 && visita1 == true && visita2 == true && visita3 == true && visita4 == true && visita5 == true) {
@@ -332,7 +657,6 @@ function mouseClicked() {
         if (mouseX > 250 && mouseX < 550 &&
             mouseY > 260 && mouseY < 315) {
             pantalla = 1;
-            soindo[0].play();
         }
 
     } else if (pantalla == 1) {
@@ -486,12 +810,23 @@ function mouseClicked() {
             pantalla = 10
 
         }
-    } else if (pantalla == 10 && distancia1 < 50) {
+    } else if (pantalla == 10 && distancia5 < 50) {
         pantalla = 11;
 
+        // Diálogo de la Micha
+        dialogo = 9;
+        cantidad = 0;
+        ultimoCaracter = millis();
+
+        // Diálogo del acusado
         dialogo1 = 10;
         cantidad1 = 0;
         ultimoCaracter1 = millis();
+
+        // Diálogo del testigo
+        dialogo2 = 11;
+        cantidad2 = 0;
+        ultimoCaracter2 = millis();
 
     } else if (pantalla == 11) {
 
@@ -501,11 +836,216 @@ function mouseClicked() {
         } else if (cantidad1 < textoActual1.length) {
             cantidad1 = textoActual1.length;
 
+        } else if (cantidad2 < textoActual2.length) {
+            cantidad2 = textoActual2.length;
+
         } else {
             pantalla = 13;
+            dialogo = 14;
+            cantidad = 0;
+            ultimoCaracter = millis();
         }
+    } else if (pantalla == 13) {
+
+
+        if (cantidad < textoActual.length) {
+
+            cantidad = textoActual.length;
+
+        } else {
+
+            if (mouseX > 290 && mouseX < 510 &&
+                mouseY > 372 && mouseY < 428) {
+
+                pantalla = 10;
+
+            }
+        }
+    } else if (pantalla == 10 && distancia1 < 50) {
+        pantalla = 14;
+
+        // Diálogo de la Micha
+        dialogo = 9;
+        cantidad = 0;
+        ultimoCaracter = millis();
+
+        // Diálogo del acusado
+        dialogo1 = 10;
+        cantidad1 = 0;
+        ultimoCaracter1 = millis();
+
+        // Diálogo del testigo
+        dialogo2 = 11;
+        cantidad2 = 0;
+        ultimoCaracter2 = millis();
+
+    } else if (pantalla == 14) {
+
+        if (cantidad < textoActual.length) {
+            cantidad = textoActual.length;
+
+        } else if (cantidad1 < textoActual1.length) {
+            cantidad1 = textoActual1.length;
+
+        } else if (cantidad2 < textoActual2.length) {
+            cantidad2 = textoActual2.length;
+
+        } else {
+            pantalla = 13;
+            dialogo = 14;
+            cantidad = 0;
+            ultimoCaracter = millis();
+        }
+    } else if (pantalla == 10 && distancia2 < 50) {
+        pantalla = 15;
+
+        // Diálogo de la Micha
+        dialogo = 9;
+        cantidad = 0;
+        ultimoCaracter = millis();
+
+        // Diálogo del acusado
+        dialogo1 = 10;
+        cantidad1 = 0;
+        ultimoCaracter1 = millis();
+
+        // Diálogo del testigo
+        dialogo2 = 11;
+        cantidad2 = 0;
+        ultimoCaracter2 = millis();
+
+    } else if (pantalla == 15) {
+
+        if (cantidad < textoActual.length) {
+            cantidad = textoActual.length;
+
+        } else if (cantidad1 < textoActual1.length) {
+            cantidad1 = textoActual1.length;
+
+        } else if (cantidad2 < textoActual2.length) {
+            cantidad2 = textoActual2.length;
+
+        } else {
+            pantalla = 13;
+            dialogo = 14;
+            cantidad = 0;
+            ultimoCaracter = millis();
+        }
+    } else if (pantalla == 10 && distancia4 < 50) {
+        pantalla = 16;
+
+        // Diálogo de la Micha
+        dialogo = 9;
+        cantidad = 0;
+        ultimoCaracter = millis();
+
+        // Diálogo del acusado
+        dialogo1 = 10;
+        cantidad1 = 0;
+        ultimoCaracter1 = millis();
+
+        // Diálogo del testigo
+        dialogo2 = 11;
+        cantidad2 = 0;
+        ultimoCaracter2 = millis();
+
+    } else if (pantalla == 16) {
+
+        if (cantidad < textoActual.length) {
+            cantidad = textoActual.length;
+
+        } else if (cantidad1 < textoActual1.length) {
+            cantidad1 = textoActual1.length;
+
+        } else if (cantidad2 < textoActual2.length) {
+            cantidad2 = textoActual2.length;
+
+        } else {
+            pantalla = 13;
+            dialogo = 14;
+            cantidad = 0;
+            ultimoCaracter = millis();
+        }
+    } else if (pantalla == 10 && distancia3 < 50) {
+        pantalla = 12;
+
+        // Diálogo de la Micha
+        dialogo = 9;
+        cantidad = 0;
+        ultimoCaracter = millis();
+
+        // Diálogo del acusado
+        dialogo1 = 12;
+        cantidad1 = 0;
+        ultimoCaracter1 = millis();
+
+        // Diálogo del testigo
+        dialogo2 = 13;
+        cantidad2 = 0;
+        ultimoCaracter2 = millis();
+
+    } else if (pantalla == 12) {
+
+        if (cantidad < textoActual.length) {
+            cantidad = textoActual.length;
+
+        } else if (cantidad1 < textoActual1.length) {
+            cantidad1 = textoActual1.length;
+
+        } else if (cantidad2 < textoActual2.length) {
+            cantidad2 = textoActual2.length;
+
+        } else {
+            pantalla = 17;
+            dialogo = 15;
+            cantidad = 0;
+            ultimoCaracter = millis();
+        }
+
+    } else if (pantalla == 17) {
+
+        if (cantidad < textoActual.length) {
+            cantidad = textoActual.length;
+
+        } else {
+            pantalla = 18;
+
+            // Primer diálogo de los créditos
+            dialogo = 18;
+            cantidad = 0;
+            ultimoCaracter = millis();
+
+            // Segundo diálogo de los créditos
+            dialogo1 = 19;
+            cantidad1 = 0;
+            ultimoCaracter1 = millis();
+
+            // Reiniciar la subida de las imágenes
+            subidaIniciada = false;
+            tiempoInicioSubida = 0;
+        }
+    } else if (pantalla == 18 && cantidad1 == textoActual1.length && mouseX > boton18X && mouseX < boton18X + boton18Ancho && mouseY > boton18Y && mouseY < boton18Y + boton18Alto) {
+
+        pantalla = 0;
+
+        dialogo = 0;
+        cantidad = 0;
+        ultimoCaracter = millis();
+
+        visita1 = false;
+        visita2 = false;
+        visita3 = false;
+        visita4 = false;
+        visita5 = false;
+        
     }
+
 }
 
 
 
+
+var boton18X = 10;
+var boton18Y = 273;
+var boton18Ancho = 239;
+var boton18Alto = 56;
